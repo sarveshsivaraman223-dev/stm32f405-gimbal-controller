@@ -1,0 +1,12 @@
+(version 1)
+
+# Custom design rules for the STM32F405 drone/gimbal FC board.
+# Added 2026-09-28 after a manual current-path review (see docs/04_design_review_findings.md).
+
+# VBAT is the battery/motor-driver rail (DRV8313 VM, buck input, battery connectors).
+# Sized for the DRV8313 absolute-max current (~2.5 A cont / 3 A pk).
+# NOTE: this rule intentionally flags the two series vias feeding U4 VM
+# (at ~98.6,55.4 and ~97.75,54.5) until they are enlarged to 0.7/0.3 or better.
+(rule "VBAT power rail minimum track width"
+	(constraint track_width (min 1.0mm))
+	(condition "A.NetName == 'VBAT'"))
